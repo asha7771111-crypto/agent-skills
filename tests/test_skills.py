@@ -22,7 +22,7 @@ def _load(rel_path: str, name: str):
 class TestAgentSkills(unittest.TestCase):
     def test_all_skill_md_have_valid_frontmatter(self) -> None:
         skill_files = sorted((REPO_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skill_files), 7)
+        self.assertEqual(len(skill_files), 8)
         for sf in skill_files:
             text = sf.read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---\n"), f"{sf} missing YAML frontmatter")
@@ -182,6 +182,25 @@ class TestAgentSkills(unittest.TestCase):
         self.assertIn("## [2.0.0] - 2026-12-28", md)
         self.assertIn("### Breaking Changes", md)
         self.assertIn("**cli**: drop Node 16 support (`a1b2c3d`)", md)
+
+    def test_remotion_chart_scene_generator(self) -> None:
+        mod = _load("skills/remotion-chart-scene/scripts/generate_chart_scene.py", "generate_chart_scene")
+        items = [
+            mod.parse_item_arg("咖啡豆与奶:3.2"),
+            mod.parse_item_arg("毛利空间:2.5*"),
+        ]
+        self.assertFalse(items[0]["highlight"])
+        self.assertTrue(items[1]["highlight"])
+        tsx = mod.generate_tsx(
+            component_name="CoffeeCostChart",
+            title="一杯 9.9 元咖啡的成本拆解",
+            subtitle="单杯估算",
+            unit="¥",
+            items=items,
+        )
+        self.assertIn("export const CoffeeCostChart: React.FC", tsx)
+        self.assertIn("from \"remotion\"", tsx)
+        self.assertIn("毛利空间", tsx)
 
 
 if __name__ == "__main__":

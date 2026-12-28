@@ -2,6 +2,12 @@
 
 All notable changes to `agent-skills` are documented here.
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- **`remotion-chart-scene` skill** + `scripts/generate_chart_scene.py`: zero-dependency 16:9 animated Remotion `.tsx` business & economics bar-chart scene generator (`spring()` + `interpolate()`).
+- Expanded offline unit test suite to 9 tests (all passing with zero warnings).
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

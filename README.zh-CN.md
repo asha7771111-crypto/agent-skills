@@ -21,6 +21,7 @@
 | **[`changelog-release-notes`](./skills/changelog-release-notes/SKILL.md)** | [`build_release_notes.py`](./skills/changelog-release-notes/scripts/build_release_notes.py) | 自动解析 `git log` 里的 Conventional Commits，一键生成规范的 Keep-a-Changelog 与 GitHub Release 发版说明。 |
 | **[`visual-prompt-pipeline`](./skills/visual-prompt-pipeline/SKILL.md)** | [`validate_prompt_pack.py`](./skills/visual-prompt-pipeline/scripts/validate_prompt_pack.py) | 商业 AI 视觉多阶段一致性出图（电商 4 阶段、电影感广告静帧、角色 IP → 3D 潮玩手办），脚本自动校验镜头/光影/画幅比例/去文字护栏并拦截空洞水词。 |
 | **[`explainer-video-storyboard`](./skills/explainer-video-storyboard/SKILL.md)** | [`pacing_check.py`](./skills/explainer-video-storyboard/scripts/pacing_check.py) | 商业/科普解说视频分镜与节奏计算：把中英文口播稿自动转成适配 **Remotion** 的帧级 `storyboard.json`（30fps/60fps），自动揪出超过 12 秒不换画面的长口播和过密屏幕字。 |
+| **[`remotion-chart-scene`](./skills/remotion-chart-scene/SKILL.md)** | [`generate_chart_scene.py`](./skills/remotion-chart-scene/scripts/generate_chart_scene.py) | 零图表库依赖生成 16:9 **Remotion** 商业/经济数据动画条形图场景（`.tsx`），支持 `spring()` 动效与单条高亮，适合商业科普视频工厂直接出片。 |
 
 ---
 

@@ -26,6 +26,7 @@ Too many Agent Skills are wall-of-text prompts that hallucinate checks instead o
 | **[`changelog-release-notes`](./skills/changelog-release-notes/SKILL.md)** | [`build_release_notes.py`](./skills/changelog-release-notes/scripts/build_release_notes.py) | Parses Conventional Commits from `git log` between tags into clean Keep-a-Changelog Markdown and GitHub Release Notes automatically. |
 | **[`visual-prompt-pipeline`](./skills/visual-prompt-pipeline/SKILL.md)** | [`validate_prompt_pack.py`](./skills/visual-prompt-pipeline/scripts/validate_prompt_pack.py) | Builds consistent multi-stage commercial AI visual prompt packs (e-commerce 4-stage pipeline, cinematic ad frames, Character IP → 3D vinyl toy) and validates lens/lighting/ratio/no-text guardrails. |
 | **[`explainer-video-storyboard`](./skills/explainer-video-storyboard/SKILL.md)** | [`pacing_check.py`](./skills/explainer-video-storyboard/scripts/pacing_check.py) | Turns Chinese/English explainer scripts into Remotion-ready frame-timed `storyboard.json` (`30fps`/`60fps`) with speaking-duration estimates and visual-beat / text-density pacing checks. |
+| **[`remotion-chart-scene`](./skills/remotion-chart-scene/SKILL.md)** | [`generate_chart_scene.py`](./skills/remotion-chart-scene/scripts/generate_chart_scene.py) | Generates animated, 16:9 broadcast-ready Remotion `.tsx` business & economics bar-chart scenes from structured JSON/CLI data with zero external chart dependencies. |
 
 ---
 
