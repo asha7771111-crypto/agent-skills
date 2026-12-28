@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="312" viewBox="0 0 860 312" role="img" aria-label="agent-skills v1.2.0 — 7 script-backed Agent Skills">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="860" height="312" rx="12" fill="url(#bg)" stroke="#334155" stroke-width="1"/>
+  <path d="M 1 12 Q 1 1 12 1 L 848 1 Q 859 1 859 12 L 859 44 L 1 44 Z" fill="#1e293b"/>
+  <circle cx="22" cy="22" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="22" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="22" r="6" fill="#22c55e"/>
+  <text x="430" y="27" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">agent-skills v1.2.0 — 7 script-backed Agent Skills</text>
+  <text x="26" y="66" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Zero external Python dependencies · Tested offline · Works with Claude Code, Codex CLI &amp; Cursor</text>
+  <text x="26" y="96" xml:space="preserve" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">$ npx skills add asha7771111-crypto/agent-skills</text>
+  <text x="26" y="120" xml:space="preserve" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">$ python3 skills/mcp-server-scaffold/scripts/smoke_test_mcp.py -- node mcp-doctor/dist/cl...</text>
+  <text x="26" y="144" xml:space="preserve" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">[PASS] MCP stdio smoke test — mcp-doctor v0.4.0 (protocol 2024-11-05)</text>
+  <text x="26" y="168" xml:space="preserve" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">  Tools (2): audit_mcp_configs, mcp_doctor_markdown_report</text>
+  <text x="26" y="192" xml:space="preserve" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">$ python3 skills/repo-launch-kit/scripts/audit_repo.py --ignore-tests .</text>
+  <text x="26" y="216" xml:space="preserve" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">[PASS] Launch Readiness: 100/100 (Grade A) — 8/8 checks passed</text>
+  <text x="26" y="240" xml:space="preserve" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">$ python3 -m unittest discover -s tests -v</text>
+  <text x="26" y="264" xml:space="preserve" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">Ran 8 tests in 0.06s — OK</text>
+</svg>

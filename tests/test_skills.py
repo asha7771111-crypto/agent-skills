@@ -22,7 +22,7 @@ def _load(rel_path: str, name: str):
 class TestAgentSkills(unittest.TestCase):
     def test_all_skill_md_have_valid_frontmatter(self) -> None:
         skill_files = sorted((REPO_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skill_files), 5)
+        self.assertEqual(len(skill_files), 7)
         for sf in skill_files:
             text = sf.read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---\n"), f"{sf} missing YAML frontmatter")
@@ -151,6 +151,37 @@ class TestAgentSkills(unittest.TestCase):
         md = mod.render_markdown(items)
         self.assertIn("Blockers: **1**", md)
         self.assertIn("| # | Location | Feedback | Status / Commit |", md)
+
+    def test_readme_svg_banner_generator(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        mod = _load("skills/readme-svg-banner/scripts/generate_banner.py", "generate_banner")
+        svg = mod.render_svg(
+            title="demo & <test>",
+            subtitle="Fast terminal preview",
+            lines=["$ echo '<ok>'", "[PASS] All good"],
+        )
+        self.assertIn("demo &amp; &lt;test&gt;", svg)
+        self.assertIn("#4ade80", svg)
+        root = ET.fromstring(svg)
+        self.assertTrue(root.tag.endswith("svg"))
+
+    def test_changelog_release_notes_builder(self) -> None:
+        mod = _load("skills/changelog-release-notes/scripts/build_release_notes.py", "build_release_notes")
+        sample_commits = [
+            "a1b2c3d|feat(cli)!: drop Node 16 support",
+            "d4e5f6a|fix: handle empty stdin cleanly",
+            "1122334|docs: add quick start examples",
+            "5566778|test: cover edge cases",
+        ]
+        buckets = mod.parse_commit_lines(sample_commits)
+        self.assertEqual(len(buckets["Breaking Changes"]), 1)
+        self.assertEqual(len(buckets["Added"]), 1)
+        self.assertEqual(len(buckets["Fixed"]), 1)
+        md = mod.render_release_markdown("v2.0.0", buckets, release_date="2026-12-28")
+        self.assertIn("## [2.0.0] - 2026-12-28", md)
+        self.assertIn("### Breaking Changes", md)
+        self.assertIn("**cli**: drop Node 16 support (`a1b2c3d`)", md)
 
 
 if __name__ == "__main__":

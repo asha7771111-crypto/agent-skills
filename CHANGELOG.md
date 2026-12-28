@@ -2,6 +2,13 @@
 
 All notable changes to `agent-skills` are documented here.
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- **`readme-svg-banner` skill** + `scripts/generate_banner.py`: zero-dependency dark-mode terminal SVG hero banner generator for GitHub READMEs (dogfooded to create `assets/demo.svg`).
+- **`changelog-release-notes` skill** + `scripts/build_release_notes.py`: Conventional Commits git history parser that outputs Keep-a-Changelog Markdown and GitHub Release Notes.
+- Expanded offline unit test suite to 8 tests (all passing with zero warnings).
+
 ## [1.1.0] - 2026-12-28
 
 ### Added
