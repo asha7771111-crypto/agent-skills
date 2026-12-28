@@ -12,7 +12,9 @@
 
 | Skill 名称 | 内置可执行脚本 | 解决什么高频痛点 |
 | --- | --- | --- |
-| **[`repo-launch-kit`](./skills/repo-launch-kit/SKILL.md)** | [`audit_repo.py`](./skills/repo-launch-kit/scripts/audit_repo.py) | 开源项目发布前一键体检（0–100 分：README、快速上手命令、演示图、LICENSE、测试、硬编码密钥扫描），并生成符合 V2EX / 掘金 / Show HN / Reddit / X 语境的首发帖。 |
+| **[`repo-launch-kit`](./skills/repo-launch-kit/SKILL.md)** | [`audit_repo.py`](./skills/repo-launch-kit/scripts/audit_repo.py) | 开源项目发布前一键体检（0–100 分：README、快速上手命令、演示图、LICENSE、测试、硬编码密钥扫描，支持 `--ignore-tests`），并生成符合 V2EX / 掘金 / Show HN / Reddit / X 语境的首发帖。 |
+| **[`mcp-server-scaffold`](./skills/mcp-server-scaffold/SKILL.md)** | [`smoke_test_mcp.py`](./skills/mcp-server-scaffold/scripts/smoke_test_mcp.py) | 零依赖构建并实测任意 stdio MCP Server：脚本自动执行 JSON-RPC 2.0 `initialize`、`tools/list` Schema 校验与可选的 `tools/call` 冒烟测试。 |
+| **[`pr-review-responder`](./skills/pr-review-responder/SKILL.md)** | [`triage_reviews.py`](./skills/pr-review-responder/scripts/triage_reviews.py) | 把 GitHub PR Review 评论（`gh api` / `gh pr view`）自动过滤机器人噪音、按优先级分级（`blocker` / `change-request` / `question` / `nit`），生成待办清单与逐条回复表。 |
 | **[`visual-prompt-pipeline`](./skills/visual-prompt-pipeline/SKILL.md)** | [`validate_prompt_pack.py`](./skills/visual-prompt-pipeline/scripts/validate_prompt_pack.py) | 商业 AI 视觉多阶段一致性出图（电商 4 阶段、电影感广告静帧、角色 IP → 3D 潮玩手办），脚本自动校验镜头/光影/画幅比例/去文字护栏并拦截空洞水词。 |
 | **[`explainer-video-storyboard`](./skills/explainer-video-storyboard/SKILL.md)** | [`pacing_check.py`](./skills/explainer-video-storyboard/scripts/pacing_check.py) | 商业/科普解说视频分镜与节奏计算：把中英文口播稿自动转成适配 **Remotion** 的帧级 `storyboard.json`（30fps/60fps），自动揪出超过 12 秒不换画面的长口播和过密屏幕字。 |
 

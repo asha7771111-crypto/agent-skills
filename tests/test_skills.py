@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,7 +22,7 @@ def _load(rel_path: str, name: str):
 class TestAgentSkills(unittest.TestCase):
     def test_all_skill_md_have_valid_frontmatter(self) -> None:
         skill_files = sorted((REPO_ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skill_files), 3)
+        self.assertEqual(len(skill_files), 5)
         for sf in skill_files:
             text = sf.read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---\n"), f"{sf} missing YAML frontmatter")
@@ -50,6 +51,12 @@ class TestAgentSkills(unittest.TestCase):
             leaky = mod.audit_repo(root)
             self.assertEqual(leaky["score"], 85)
             self.assertEqual(len(leaky["secret_hits"]), 1)
+
+            # Synthetic fixture token in tests/ can be ignored with ignore_tests=True
+            (root / "leak.env").unlink()
+            (root / "tests" / "test_fixture.py").write_text("FAKE='ghp_1234567890abcdefghijklmnop'\n", encoding="utf-8")
+            self.assertEqual(len(mod.audit_repo(root, ignore_tests=False)["secret_hits"]), 1)
+            self.assertEqual(len(mod.audit_repo(root, ignore_tests=True)["secret_hits"]), 0)
 
     def test_visual_prompt_pipeline_validator(self) -> None:
         mod = _load("skills/visual-prompt-pipeline/scripts/validate_prompt_pack.py", "validate_prompt_pack")
@@ -95,6 +102,55 @@ class TestAgentSkills(unittest.TestCase):
         self.assertEqual(board["scenes"][1]["startFrame"], board["scenes"][0]["durationInFrames"])
         self.assertGreater(board["totalFrames"], 100)
         self.assertEqual(board["warnings"], [])
+
+    def test_mcp_server_scaffold_smoke_test(self) -> None:
+        mod = _load("skills/mcp-server-scaffold/scripts/smoke_test_mcp.py", "smoke_test_mcp")
+        mini_server = (
+            "import json, sys\n"
+            "for line in sys.stdin:\n"
+            "    msg = json.loads(line)\n"
+            "    m = msg.get('method')\n"
+            "    if m == 'initialize':\n"
+            "        res = {'protocolVersion': '2024-11-05', 'capabilities': {'tools': {}}, 'serverInfo': {'name': 'mini', 'version': '0.1.0'}}\n"
+            "        print(json.dumps({'jsonrpc': '2.0', 'id': msg['id'], 'result': res}), flush=True)\n"
+            "    elif m == 'tools/list':\n"
+            "        tools = [{'name': 'ping', 'description': 'Return pong for health checks.', 'inputSchema': {'type': 'object', 'properties': {}}}]\n"
+            "        print(json.dumps({'jsonrpc': '2.0', 'id': msg['id'], 'result': {'tools': tools}}), flush=True)\n"
+            "    elif m == 'tools/call':\n"
+            "        res = {'content': [{'type': 'text', 'text': 'pong'}], 'isError': False}\n"
+            "        print(json.dumps({'jsonrpc': '2.0', 'id': msg['id'], 'result': res}), flush=True)\n"
+        )
+        report = mod.smoke_test_server(
+            [sys.executable, "-c", mini_server],
+            call_tool="ping",
+            call_args={},
+        )
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["toolCount"], 1)
+        self.assertEqual(report["tools"], ["ping"])
+        self.assertEqual(report["schemaIssues"], [])
+        self.assertEqual(report["toolCallResult"]["content"][0]["text"], "pong")
+
+        # Schema validator catches missing description / bad inputSchema
+        bad_issues = mod.validate_tools([{"name": "x", "description": "short", "inputSchema": {"type": "string"}}])
+        self.assertEqual(len(bad_issues), 2)
+
+    def test_pr_review_responder_triage(self) -> None:
+        mod = _load("skills/pr-review-responder/scripts/triage_reviews.py", "triage_reviews")
+        sample = [
+            {"id": 1, "user": {"login": "codecov[bot]", "type": "Bot"}, "body": "Coverage dropped 0.1%"},
+            {"id": 2, "user": {"login": "maintainer"}, "path": "src/app.ts", "line": 42, "body": "Nit: rename foo to bar"},
+            {"id": 3, "user": {"login": "maintainer"}, "path": "src/auth.ts", "line": 10, "body": "Security bug: token is leaked in logs"},
+            {"id": 4, "user": {"login": "reviewer"}, "path": "README.md", "line": 5, "body": "Could you add a quick start example?"},
+        ]
+        items = mod.normalize_comments(sample, ignore_bots=True)
+        self.assertEqual(len(items), 3)
+        self.assertEqual(items[0]["severity"], "blocker")
+        self.assertEqual(items[1]["severity"], "change-request")
+        self.assertEqual(items[2]["severity"], "nit")
+        md = mod.render_markdown(items)
+        self.assertIn("Blockers: **1**", md)
+        self.assertIn("| # | Location | Feedback | Status / Commit |", md)
 
 
 if __name__ == "__main__":

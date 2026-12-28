@@ -38,13 +38,27 @@ def _has_tests(root: Path) -> bool:
     return False
 
 
-def _scan_secrets(root: Path, max_files: int = 200) -> list[dict[str, str]]:
+TEST_PATH_HINTS = ("test", "tests", "__tests__", "spec", "fixture", "fixtures", "demo")
+
+
+def _is_test_or_demo_file(rel_path: Path) -> bool:
+    parts = [part.lower() for part in rel_path.parts]
+    name = rel_path.name.lower()
+    if any(part in TEST_PATH_HINTS for part in parts[:-1]):
+        return True
+    return any(token in name for token in (".test.", ".spec.", "test_", "demo.", "fixture"))
+
+
+def _scan_secrets(root: Path, max_files: int = 200, ignore_tests: bool = False) -> list[dict[str, str]]:
     hits: list[dict[str, str]] = []
     scanned = 0
     for p in root.rglob("*"):
         if scanned >= max_files:
             break
         if any(part in SKIP_DIRS for part in p.parts) or not p.is_file():
+            continue
+        rel = p.relative_to(root)
+        if ignore_tests and _is_test_or_demo_file(rel):
             continue
         if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip", ".wasm", ".lock"}:
             continue
@@ -57,11 +71,11 @@ def _scan_secrets(root: Path, max_files: int = 200) -> list[dict[str, str]]:
             continue
         for label, rx in SECRET_PATTERNS:
             if rx.search(text):
-                hits.append({"file": str(p.relative_to(root)), "type": label})
+                hits.append({"file": str(rel), "type": label})
     return hits
 
 
-def audit_repo(repo_path: Path) -> dict[str, Any]:
+def audit_repo(repo_path: Path, ignore_tests: bool = False) -> dict[str, Any]:
     """Audit *repo_path* and return a structured launch-readiness report with a 0-100 score."""
     root = repo_path.resolve()
     checks: list[dict[str, Any]] = []
@@ -122,7 +136,7 @@ def audit_repo(repo_path: Path) -> dict[str, Any]:
         "Add at least a minimal offline test suite so contributors can verify changes safely.",
     )
 
-    secret_hits = _scan_secrets(root)
+    secret_hits = _scan_secrets(root, ignore_tests=ignore_tests)
     add(
         "SEC-01",
         "No hardcoded API keys/tokens detected",
@@ -148,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Audit a repository for open-source launch readiness.")
     parser.add_argument("path", nargs="?", default=".", help="Path to the repository (default: .)")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    parser.add_argument("--ignore-tests", action="store_true", help="Skip test/demo/fixture files during secret scanning")
     args = parser.parse_args(argv)
 
     target = Path(args.path)
@@ -155,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: directory not found: {target}", file=sys.stderr)
         return 2
 
-    report = audit_repo(target)
+    report = audit_repo(target, ignore_tests=args.ignore_tests)
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0
