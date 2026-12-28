@@ -1,0 +1,37 @@
+# 🧩 agent-skills
+
+**一套真正“带可执行脚本”的实用 Agent Skills 合集（`SKILL.md` + 零依赖 Python 工具脚本），兼容 Claude Code、OpenAI Codex CLI、Cursor、Antigravity 与 Gemini CLI。**
+
+[English](./README.md) · [简体中文](./README.zh-CN.md)
+
+---
+
+## 为什么做这套 Skills？
+
+市面上很多 Skill 只是纯文字提示词，Agent 经常靠猜而不做真实校验。这个仓库里的**每一个 Skill** 都配套了**零外部依赖、带单元测试的 Python 可执行脚本**，让 Agent 真正用工具跑出确定性结果：
+
+| Skill 名称 | 内置可执行脚本 | 解决什么高频痛点 |
+| --- | --- | --- |
+| **[`repo-launch-kit`](./skills/repo-launch-kit/SKILL.md)** | [`audit_repo.py`](./skills/repo-launch-kit/scripts/audit_repo.py) | 开源项目发布前一键体检（0–100 分：README、快速上手命令、演示图、LICENSE、测试、硬编码密钥扫描），并生成符合 V2EX / 掘金 / Show HN / Reddit / X 语境的首发帖。 |
+| **[`visual-prompt-pipeline`](./skills/visual-prompt-pipeline/SKILL.md)** | [`validate_prompt_pack.py`](./skills/visual-prompt-pipeline/scripts/validate_prompt_pack.py) | 商业 AI 视觉多阶段一致性出图（电商 4 阶段、电影感广告静帧、角色 IP → 3D 潮玩手办），脚本自动校验镜头/光影/画幅比例/去文字护栏并拦截空洞水词。 |
+| **[`explainer-video-storyboard`](./skills/explainer-video-storyboard/SKILL.md)** | [`pacing_check.py`](./skills/explainer-video-storyboard/scripts/pacing_check.py) | 商业/科普解说视频分镜与节奏计算：把中英文口播稿自动转成适配 **Remotion** 的帧级 `storyboard.json`（30fps/60fps），自动揪出超过 12 秒不换画面的长口播和过密屏幕字。 |
+
+---
+
+## 一键安装
+
+```bash
+npx skills add asha7771111-crypto/agent-skills
+```
+
+或手动复制任意 `skills/<skill-name>` 到你的 Agent 技能目录（如 `~/.claude/skills/`、`~/.codex/skills/`、`~/.gemini/config/skills/`）。
+
+## 运行测试（零依赖）
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## 开源协议
+
+[MIT](./LICENSE)
